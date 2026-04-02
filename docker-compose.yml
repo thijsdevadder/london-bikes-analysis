@@ -1,0 +1,26 @@
+version: "3.9"
+
+# ── Services ──────────────────────────────────────────────────────────────────
+services:
+
+  # ── 1. Full ETL pipeline (ingest → Spark → DuckDB → figures) ─────────────
+  pipeline:
+    build: .
+    container_name: london_bikes_pipeline
+    volumes:
+      # Mount data directories so outputs persist on the host
+      - ./data:/app/data
+    command: python main.py
+
+  # ── 2. Interactive Streamlit dashboard ────────────────────────────────────
+  dashboard:
+    build: .
+    container_name: london_bikes_dashboard
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8501:8501"
+    command: streamlit run src/dashboard.py --server.address 0.0.0.0
+    # The dashboard needs the processed data; run `pipeline` service first
+    depends_on:
+      - pipeline

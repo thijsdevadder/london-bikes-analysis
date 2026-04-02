@@ -1,0 +1,22 @@
+# ── Core data processing ──────────────────────────────────────────────────────
+pandas==2.2.2
+numpy==1.26.4
+openpyxl==3.1.2          # required by pandas to read .xlsx files
+requests==2.32.3
+
+# ── PySpark ───────────────────────────────────────────────────────────────────
+pyspark==3.5.1
+
+# ── Analytical database ───────────────────────────────────────────────────────
+duckdb==0.10.3
+
+# ── Visualisation ─────────────────────────────────────────────────────────────
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# ── Dashboard ─────────────────────────────────────────────────────────────────
+streamlit==1.35.0
+
+# ── Notebook (optional, for exploration) ─────────────────────────────────────
+jupyter==1.0.0
+ipykernel==6.29.5
